@@ -1,0 +1,32 @@
+{
+  "PGSD": {
+    "file": "data/questions_pgsd.json",
+    "count": 200,
+    "general": 20,
+    "specialist": 180
+  },
+  "BK": {
+    "file": "data/questions_bk.json",
+    "count": 200,
+    "general": 20,
+    "specialist": 180
+  },
+  "Bahasa Indonesia": {
+    "file": "data/questions_bahasa-indonesia.json",
+    "count": 200,
+    "general": 20,
+    "specialist": 180
+  },
+  "PJOK": {
+    "file": "data/questions_pjok.json",
+    "count": 200,
+    "general": 20,
+    "specialist": 180
+  },
+  "Pendidikan Pancasila": {
+    "file": "data/questions_pendidikan-pancasila.json",
+    "count": 200,
+    "general": 20,
+    "specialist": 180
+  }
+}
