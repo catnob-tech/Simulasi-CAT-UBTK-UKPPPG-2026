@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102a43">
-  <meta name="description" content="Simulasi CAT UBTK UKPPPG 2026 Pendidikan Pancasila.">
+  <meta name="description" content="Simulasi CAT UBTK UKPPPG untuk berbagai bidang studi.">
   <title>Simulasi CAT UBTK UKPPPG 2026 | Pendidikan Pancasila</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#" aria-label="Beranda CAT UBTK">
-      <span class="brand-mark">CAT</span><span><b>UBTK UKPPPG 2026</b><small>Pendidikan Pancasila</small></span>
+      <span class="brand-mark">CAT</span><span><b>UTBK UKPPPG</b><small>Simulasi lintas bidang studi</small></span>
     </a>
     <span class="top-note">SIMULASI LATIHAN MANDIRI</span>
   </header>
@@ -19,23 +19,29 @@
   <main class="shell">
     <section id="loading-screen" class="panel center-panel">
       <div class="spinner"></div><h1>Menyiapkan bank soal</h1>
-      <p>Memuat bank soal latihan dari repositori GitHub Pages…</p>
+      <p>Menyiapkan pilihan bidang studi…</p>
     </section>
 
     <section id="start-screen" class="panel start-panel hidden">
       <div class="eyebrow">UJIAN BERBASIS KOMPUTER</div>
-      <h1>Simulasi CAT UBTK<br><span>UKPPPG 2026</span></h1>
-      <p class="lead">Pendidikan Pancasila · 80 soal · 180 menit</p>
+      <h1>Simulasi CAT<br><span>UTBK UKPPPG</span></h1>
+      <p class="lead">Pilih bidang studi · 80 soal · 150 menit</p>
       <div class="stats-row">
-        <div><strong id="pool-count">500</strong><span>Bank soal</span></div>
+        <div><strong id="pool-count">200</strong><span id="pool-label">Soal latihan tersedia per jurusan</span></div>
         <div><strong>80</strong><span>Soal per sesi</span></div>
-        <div><strong>180</strong><span>Menit</span></div>
+        <div><strong>150</strong><span>Menit</span></div>
       </div>
       <form id="candidate-form" class="candidate-form">
         <label for="candidate-name">Nama lengkap</label>
         <input id="candidate-name" name="candidate-name" type="text" placeholder="Masukkan nama Anda" maxlength="80" required>
-        <label for="candidate-major">Jurusan / bidang studi</label>
-        <input id="candidate-major" name="candidate-major" type="text" value="Pendidikan Pancasila" maxlength="80" required>
+        <label for="candidate-major">Pilih jurusan / bidang studi</label>
+        <select id="candidate-major" name="candidate-major" required>
+          <option value="Pendidikan Pancasila">Pendidikan Pancasila</option>
+          <option value="PGSD">PGSD (Pendidikan Guru Sekolah Dasar)</option>
+          <option value="BK">BK (Bimbingan dan Konseling)</option>
+          <option value="Bahasa Indonesia">Pendidikan Bahasa Indonesia</option>
+          <option value="PJOK">PJOK (Pendidikan Jasmani, Olahraga, dan Kesehatan)</option>
+        </select>
         <label class="checkline"><input type="checkbox" id="shuffle-questions" checked> Acak urutan soal setiap sesi</label>
         <button class="primary-btn full" type="submit">Mulai Simulasi <span>→</span></button>
       </form>
@@ -46,7 +52,7 @@
       <div class="eyebrow">SEBELUM MEMULAI</div>
       <h1>Petunjuk Pengerjaan</h1>
       <ol class="instructions">
-        <li>Waktu pengerjaan adalah <b>180 menit</b> untuk menyelesaikan 80 soal.</li>
+        <li>Waktu pengerjaan adalah <b>150 menit</b> untuk menyelesaikan 80 soal.</li>
         <li>Soal terdiri atas Pilihan Ganda (PG), PGK Kategori, dan PGK MCMA.</li>
         <li><b>PG:</b> pilih satu jawaban yang paling tepat.</li>
         <li><b>PGK Kategori:</b> tentukan kategori untuk setiap pernyataan pada tabel.</li>
@@ -63,7 +69,7 @@
     <section id="exam-screen" class="hidden">
       <div class="exam-head">
         <div><div class="eyebrow">SIMULASI BERLANGSUNG</div><h2 id="exam-candidate">Peserta</h2><p id="exam-meta">Pendidikan Pancasila · 80 soal</p></div>
-        <div class="timer-card"><small>SISA WAKTU</small><strong id="timer">03:00:00</strong></div>
+        <div class="timer-card"><small>SISA WAKTU</small><strong id="timer">02:30:00</strong></div>
       </div>
       <div class="progress-wrap"><div class="progress-label"><span id="progress-text">Terjawab 0 dari 80</span><span id="progress-percent">0%</span></div><div class="progress-track"><div id="progress-bar"></div></div></div>
       <div class="exam-layout">
@@ -117,7 +123,7 @@
       </div>
     </section>
   </main>
-  <footer><span>Simulasi CAT UBTK UKPPPG 2026 · Pendidikan Pancasila</span><span>Media latihan mandiri · GitHub Pages</span></footer>
+  <footer><span>Simulasi CAT UTBK UKPPPG</span><span>Media latihan mandiri · GitHub Pages</span></footer>
   <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card"><h2 id="modal-title">Akhiri ujian sekarang?</h2><p id="modal-message">Pastikan seluruh jawaban sudah diperiksa.</p><div class="modal-actions"><button id="cancel-finish" class="secondary-btn">Kembali</button><button id="confirm-finish" class="primary-btn">Ya, Selesaikan</button></div></div>
   </div>

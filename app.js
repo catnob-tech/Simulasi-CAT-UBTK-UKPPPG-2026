@@ -1,8 +1,8 @@
 (() => {
   "use strict";
   const EXAM_SIZE = 80;
-  const EXAM_SECONDS = 180 * 60;
-  const DATA_URL = "data/questions.json";
+  const EXAM_SECONDS = 150 * 60;
+  const MAJOR_FILES = {"Pendidikan Pancasila":"data/questions_pendidikan-pancasila.json","PGSD":"data/questions_pgsd.json","BK":"data/questions_bk.json","Bahasa Indonesia":"data/questions_bahasa-indonesia.json","PJOK":"data/questions_pjok.json"};
   const $ = (id) => document.getElementById(id);
   const screens = ["loading-screen","start-screen","instruction-screen","exam-screen","result-screen"];
   let bank = [], exam = [], answers = {}, doubts = new Set(), current = 0;
@@ -30,34 +30,24 @@
   }
   async function loadBank() {
     try {
-      const response = await fetch(DATA_URL, {cache:"no-store"});
+      const selectedMajor = $("candidate-major").value;
+      const response = await fetch(MAJOR_FILES[selectedMajor] || MAJOR_FILES["Pendidikan Pancasila"], {cache:"no-store"});
       if (!response.ok) throw new Error("Bank soal tidak dapat dimuat ("+response.status+").");
       bank = await response.json();
-      if (!Array.isArray(bank) || bank.length < EXAM_SIZE) throw new Error("Bank soal harus berisi minimal 80 soal.");
+      if (!Array.isArray(bank) || bank.length < EXAM_SIZE) throw new Error("Bank soal jurusan belum lengkap.");
       $("pool-count").textContent = bank.length;
+      $("pool-label").textContent = "Soal tersedia untuk jurusan ini";
       showScreen("start-screen");
     } catch (err) {
       $("loading-screen").innerHTML = `<h1>Bank soal belum dapat dimuat</h1><p>${escapeHTML(err.message)}</p><p>Pastikan file <b>data/questions.json</b> ikut diunggah ke GitHub dan nama foldernya tepat.</p><button class="secondary-btn" onclick="location.reload()">Coba Lagi</button>`;
     }
   }
   function makeExam() {
-    // Stratified draw: preserve a varied mix of all three item formats and all four difficulty levels.
-    const quotas = {"Pilihan Ganda":36,"PGK Kategori":22,"PGK MCMA":22};
-    const difficulties = ["Mudah","Sedang","Sulit","Sangat Sulit"];
-    const chosen = [];
-    const used = new Set();
-    Object.keys(quotas).forEach(type => {
-      difficulties.forEach(level => {
-        const candidates = bank.filter(q => q.typeLabel===type && q.difficulty===level && !used.has(q.id));
-        if (candidates.length) { const pick=shuffle(candidates)[0]; chosen.push(pick); used.add(pick.id); }
-      });
-    });
-    Object.entries(quotas).forEach(([type,quota]) => {
-      const remainingForType = shuffle(bank.filter(q=>q.typeLabel===type&&!used.has(q.id)));
-      const needed = quota - chosen.filter(q=>q.typeLabel===type).length;
-      remainingForType.slice(0,Math.max(0,needed)).forEach(q=>{chosen.push(q);used.add(q.id);});
-    });
-    exam = shuffle(chosen).slice(0,EXAM_SIZE);
+    // 20 soal umum dipadukan dengan 60 soal khusus jurusan yang dipilih.
+    const general = shuffle(bank.filter(q => q.isGeneral === true)).slice(0,20);
+    const specialist = shuffle(bank.filter(q => q.isGeneral !== true)).slice(0,60);
+    exam = shuffle([...general, ...specialist]).slice(0,EXAM_SIZE);
+    if (exam.length !== EXAM_SIZE) throw new Error("Komposisi bank soal jurusan belum mencukupi.");
     if (!$("shuffle-questions").checked) exam.sort((a,b)=>String(a.id).localeCompare(String(b.id),undefined,{numeric:true}));
     answers = {}; doubts = new Set(); current = 0; remaining = EXAM_SECONDS; finished = false; results = null;
   }
@@ -93,7 +83,7 @@
     $("question-difficulty").textContent=q.difficulty || "Latihan";
     $("question-code").textContent=q.code || "—";
     $("question-stem").textContent=q.stem || "";
-    $("source-note").textContent=q.source==="Pengembangan" ? "Soal pengembangan latihan" : `Sumber: ${q.source==="PCK"?"Bank PCK Pendidikan Pancasila":"Bank Pedagogi Umum"}`;
+    $("source-note").textContent = q.isGeneral ? "Kompetensi umum lintas bidang studi" : `Soal khusus bidang ${candidate.major}`;
     $("answered-state").textContent=isAnswered(q)?"Sudah dijawab":"Belum dijawab";
     $("doubt-btn").classList.toggle("active",doubts.has(q.id));
     $("doubt-btn").textContent=doubts.has(q.id)?"★ Ditandai Ragu":"☆ Ragu-ragu";
@@ -216,12 +206,21 @@
     $("confirm-modal").classList.remove("hidden");
   }
 
-  $("candidate-form").addEventListener("submit",e=>{
+  $("candidate-form").addEventListener("submit",async e=>{
     e.preventDefault();
-    const name=$("candidate-name").value.trim(),major=$("candidate-major").value.trim();
-    if(!name||!major)return;
-    candidate={name,major};$("exam-candidate").textContent=name;$("exam-meta").textContent=`${major} · ${EXAM_SIZE} soal`;
-    showScreen("instruction-screen");
+    const name=$("candidate-name").value.trim(),major=$("candidate-major").value;
+    if(!name||!MAJOR_FILES[major])return;
+    candidate={name,major};
+    try {
+      const response=await fetch(MAJOR_FILES[major],{cache:"no-store"});
+      if(!response.ok) throw new Error("Bank soal jurusan gagal dimuat.");
+      bank=await response.json();
+      if(!Array.isArray(bank)||bank.length!==200) throw new Error("Bank soal jurusan harus berisi 200 butir.");
+      $("pool-count").textContent=bank.length;
+      $("exam-candidate").textContent=name;
+      $("exam-meta").textContent=`${major} · 80 soal · 150 menit`;
+      showScreen("instruction-screen");
+    } catch(err) { alert(err.message); }
   });
   $("begin-exam").addEventListener("click",()=>{
     makeExam();showScreen("exam-screen");renderQuestion();startTimer();window.scrollTo({top:0,behavior:"smooth"});
@@ -241,5 +240,7 @@
     if(!window.confirm("Mulai sesi baru? Hasil sesi ini akan digantikan dan 80 soal baru akan diacak dari bank soal."))return;
     $("review-section").classList.add("hidden");makeExam();showScreen("exam-screen");renderQuestion();startTimer();window.scrollTo({top:0,behavior:"smooth"});
   });
-  loadBank();
+  $("pool-count").textContent="200";
+  $("pool-label").textContent="Soal tersedia untuk jurusan ini";
+  showScreen("start-screen");
 })();
