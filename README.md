@@ -166,3 +166,8 @@ GitHub Pages memberikan alamat bawaan `USERNAME.github.io/NAMA-REPOSITORY`. Doma
 ## Pengujian lokal
 
 Buka folder melalui editor seperti VS Code, lalu jalankan dengan ekstensi Live Server atau server lokal lain. Jangan hanya membuka `index.html` dengan klik ganda karena browser dapat membatasi `fetch()` terhadap file JSON lokal.
+
+
+## Bank soal Pengembangan 1 (500 butir)
+
+Bank pada `data/questions.json` berisi 500 butir: 150 butir bank awal dan 150 butir tambahan Pengembangan 1. Butir tambahan dapat dilihat terpisah pada `data/questions_pengembangan1.json`. Soal tambahan disusun sebagai latihan pengembangan berdasarkan ruang lingkup kisi-kisi dan materi sumber yang tersedia; bukan soal resmi atau bocoran UKPPPG.
